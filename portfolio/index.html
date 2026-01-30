@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="nl" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lars van Baarlen | Full Stack Developer</title>
+  <meta name="description" content="Portfolio van Lars van Baarlen: webontwikkelaar en designer." />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: { 
+            brand: { DEFAULT: '#3b82f6', dark: '#60a5fa' },
+            dark: {
+              bg: '#020617', 
+              card: '#0f172a', 
+              border: '#1e293b' 
+            }
+          },
+          animation: {
+            'blob': 'blob 7s infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+              '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-20px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a; 
+    }
+    .light ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155; 
+      border-radius: 5px;
+    }
+    .light ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569; 
+    }
+    .light ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.4);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .light .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(203, 213, 225, 0.6); 
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    }
+
+    .light .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(226, 232, 240, 0.8); 
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .light .glass-card:hover {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.01);
+      border-color: rgba(99, 102, 241, 0.4); 
+      transform: translateY(-4px) scale(1.01);
+    }
+    
+    .text-gradient {
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-image: linear-gradient(to right, #3b82f6, #8b5cf6, #ec4899);
+    }
+
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    }
+    .light .bg-grid {
+      background-image: linear-gradient(to right, rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#020617] dark:text-slate-100 transition-colors duration-300 overflow-x-hidden selection:bg-brand selection:text-white">
+
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+    <div class="absolute inset-0 bg-grid [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
+    <div class="absolute top-0 -left-4 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob dark:opacity-10 dark:mix-blend-normal dark:bg-purple-900/40"></div>
+    <div class="absolute top-0 -right-4 w-96 h-96 bg-cyan-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000 dark:opacity-10 dark:mix-blend-normal dark:bg-cyan-900/40"></div>
+    <div class="absolute -bottom-8 left-20 w-96 h-96 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000 dark:opacity-10 dark:mix-blend-normal dark:bg-pink-900/40"></div>
+  </div>
+
+  <header class="header fixed top-6 inset-x-0 z-50 flex justify-center transition-transform duration-500 -translate-y-full">
+    <nav class="glass-nav rounded-full px-2 py-2 flex items-center shadow-lg shadow-brand/5 dark:shadow-none ring-1 ring-slate-900/5 dark:ring-slate-100/10">
+      
+      <button id="menuToggle" class="md:hidden p-3 text-slate-600 dark:text-slate-300 hover:text-brand transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+
+      <div id="navLinks" class="hidden md:flex items-center gap-1 px-2">
+        <a href="#hero" class="px-5 py-2 text-sm font-medium rounded-full hover:bg-slate-100 dark:hover:bg-white/5 transition-all hover:text-brand">Home</a>
+        <a href="#about" class="px-5 py-2 text-sm font-medium rounded-full hover:bg-slate-100 dark:hover:bg-white/5 transition-all hover:text-brand">Over</a>
+        <a href="#projects" class="px-5 py-2 text-sm font-medium rounded-full hover:bg-slate-100 dark:hover:bg-white/5 transition-all hover:text-brand">Projecten</a>
+      </div>
+
+      <div class="w-px h-6 bg-slate-200 dark:bg-slate-700 mx-2"></div>
+      <button id="themeToggle" class="p-3 rounded-full hover:bg-slate-100 dark:hover:bg-white/5 text-slate-600 dark:text-yellow-400 transition-colors" aria-label="Toggle theme">
+        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+      </button>
+    </nav>
+
+    <div id="mobileNav" class="hidden absolute top-full mt-4 w-[90%] max-w-sm glass-nav rounded-2xl p-4 flex flex-col gap-2 shadow-2xl transform origin-top transition-all duration-300">
+      <a href="#hero" class="px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Home</a>
+      <a href="#about" class="px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Over</a>
+      <a href="#projects" class="px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Projecten</a>
+      <button id="themeToggleMobile" class="mt-2 flex items-center justify-between px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 transition-colors text-left w-full">
+        <span>Thema</span>
+        <span class="text-xs uppercase tracking-widest text-slate-500">Switch</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    
+    <section id="hero" class="min-h-screen flex flex-col items-center justify-center px-4 relative">
+      <div class="text-center space-y-6 reveal opacity-0 translate-y-8 transition-all duration-1000 ease-out">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-brand/20 bg-brand/5 text-brand text-xs font-semibold tracking-wider uppercase mb-4 animate-pulse-slow">
+          <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
+          Available for work
+        </div>
+        
+        <h1 class="text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-none">
+          LARS <br class="md:hidden" />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-blue-800 to-slate-600 dark:from-white dark:to-slate-500">VAN BAARLEN</span>
+        </h1>
+        
+        <p class="text-xl md:text-2xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto font-light">
+          Creating digital experiences with <span class="text-brand font-medium">code</span> & <span class="text-purple-500 font-medium">design</span>.
+        </p>
+
+        <div class="pt-8 flex gap-4 justify-center">
+          <a href="#projects" class="px-8 py-4 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold hover:scale-105 transition-transform duration-300 shadow-lg shadow-brand/20">
+            Bekijk werk
+          </a>
+          <a href="#about" class="px-8 py-4 rounded-full glass-card border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors font-medium">
+            Over mij
+          </a>
+        </div>
+      </div>
+
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+        <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+      </div>
+    </section>
+
+    <section id="about" class="py-24 px-4">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-12 reveal opacity-0 translate-y-8">
+          <h2 class="text-4xl font-bold tracking-tight">Over Mij & Skills</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          
+          <div class="col-span-1 md:col-span-2 lg:col-span-2 row-span-2 glass-card rounded-3xl p-8 border border-slate-200 dark:border-slate-800 reveal opacity-0 scale-95 transition-all duration-700 hover:border-brand/50">
+            <h3 class="text-2xl font-bold mb-4">Wie ben ik?</h3>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+              Ik ben Lars van Baarlen, 18 jaar oud en een gepassioneerde Full Stack Developer. 
+              Mijn kracht ligt in het combineren van strak design met robuuste techniek.
+              Ik geloof in interfaces die niet alleen mooi zijn, maar ook intuïtief en razendsnel werken.
+            </p>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+              Of het nu gaat om een complexe React applicatie of een snelle marketing site, ik zorg voor pixel-perfecte implementatie en schone, onderhoudbare code.
+            </p>
+            <div class="mt-8 flex gap-4">
+               <div class="text-center">
+                 <span class="block text-3xl font-bold text-brand">3+</span>
+                 <span class="text-xs text-slate-500 uppercase tracking-wide">Jaar ervaring</span>
+               </div>
+               <div class="w-px bg-slate-200 dark:bg-slate-700"></div>
+               <div class="text-center">
+                 <span class="block text-3xl font-bold text-purple-500">10+</span>
+                 <span class="text-xs text-slate-500 uppercase tracking-wide">Projecten</span>
+               </div>
+            </div>
+          </div>
+
+          <div class="col-span-1 md:col-span-1 lg:col-span-1 row-span-1 glass-card rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 reveal opacity-0 scale-95 transition-all duration-700 delay-100 relative group">
+            <img src="media/me.jpg" alt="Lars" class="w-full h-full object-cover transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+              <span class="text-white font-bold">Lars van Baarlen</span>
+            </div>
+          </div>
+
+          <div class="col-span-1 md:col-span-1 lg:col-span-1 row-span-2 glass-card rounded-3xl p-6 border border-slate-200 dark:border-slate-800 reveal opacity-0 scale-95 transition-all duration-700 delay-200 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                Skills
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium border border-slate-200 dark:border-slate-700">HTML</span>
+                <span class="px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium border border-slate-200 dark:border-slate-700">CSS</span>
+                <span class="px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium border border-slate-200 dark:border-slate-700">PHP</span>
+                <span class="px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium border border-slate-200 dark:border-slate-700">C#</span>
+                <span class="px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium border border-slate-200 dark:border-slate-700">React</span>
+                <span class="px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium border border-slate-200 dark:border-slate-700">Next.js</span>
+                <span class="px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium border border-slate-200 dark:border-slate-700">Tailwind</span>
+                <span class="px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium border border-slate-200 dark:border-slate-700">TypeScript</span>
+                <span class="px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium border border-slate-200 dark:border-slate-700">Node.js</span>
+                <span class="px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium border border-slate-200 dark:border-slate-700">Vite</span>
+                <span class="px-3 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium border border-slate-200 dark:border-slate-700">MongoDB</span>
+              </div>
+            </div>
+            <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-700">
+               <div class="flex items-center justify-between text-xs text-slate-500">
+                 <span>Tools</span>
+                 <span>VS Code, Figma, Git</span>
+               </div>
+            </div>
+          </div>
+
+          <div class="col-span-1 md:col-span-1 lg:col-span-1 glass-card rounded-3xl p-6 border border-slate-200 dark:border-slate-800 reveal opacity-0 scale-95 transition-all duration-700 delay-300 flex items-center justify-center hover:bg-brand hover:border-brand group cursor-pointer">
+            <a href="mailto:lars@baarlen.nl" class="text-center group-hover:text-white transition-colors">
+              <svg class="w-8 h-8 mx-auto mb-2 text-slate-400 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              <span class="font-bold">Contact Me</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="py-24 px-4 relative">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-16 text-center reveal opacity-0 translate-y-8">
+          <span class="text-brand font-bold tracking-widest uppercase text-xs">Portfolio</span>
+          <h2 class="text-4xl md:text-5xl font-bold mt-2">Selected Works</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          
+          <article class="tilt-card group relative h-full rounded-3xl glass-card border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xl transition-all duration-300 reveal opacity-0 translate-y-8">
+            <div class="aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800 relative">
+              <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
+              <img src="media/project1.png" alt="Project 1" class="w-full h-full object-cover transform transition-transform duration-700" onclick="openLightbox(this.src)">
+            </div>
+            <div class="p-8">
+              <div class="flex justify-between items-start mb-4">
+                <h3 class="text-2xl font-bold group-hover:text-brand transition-colors">Portal Website</h3>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand hover:text-white transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+              </div>
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                Een high-performance portal ontwikkeld voor Van Duyvenvoorde. Focus op UX, snelheid en schaalbaarheid.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 border border-orange-500/20">HTML</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">Tailwind</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-brand/10 text-brand border border-brand/20">React</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-purple-500/10 text-purple-500 border border-purple-500/20">Vite</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tilt-card group relative h-full rounded-3xl glass-card border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xl transition-all duration-300 reveal opacity-0 translate-y-8 delay-100">
+            <div class="aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800 relative">
+              <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
+              <img src="media/project2.png" alt="Project 2" class="w-full h-full object-cover transform transition-transform duration-700" onclick="openLightbox(this.src)">
+            </div>
+            <div class="p-8">
+              <div class="flex justify-between items-start mb-4">
+                <h3 class="text-2xl font-bold group-hover:text-brand transition-colors">TNK Website</h3>
+                <a href="https://tnk.baarlen.nl/" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand hover:text-white transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+              </div>
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                Deze website helpt je leren voor toetsen met flashcards en memory, zodat je stof sneller en beter onthoudt.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 border border-orange-500/20">HTML</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-green-500/10 text-green-500 border border-green-500/20">CSS</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-500 border border-yellow-500/20">Javascript</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="tilt-card group relative h-full rounded-3xl glass-card border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xl transition-all duration-300 reveal opacity-0 translate-y-8 delay-200">
+            <div class="aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800 relative">
+              <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
+              <img src="media/project3.png" alt="Project 3" class="w-full h-full object-cover transform transition-transform duration-700" onclick="openLightbox(this.src)">
+            </div>
+            <div class="p-8">
+              <div class="flex justify-between items-start mb-4">
+                <h3 class="text-2xl font-bold group-hover:text-brand transition-colors">Portfolio 2026</h3>
+                <a href="https://portfolio.baarlen.nl/" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand hover:text-white transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+              </div>
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                Mijn persoonlijke visitekaartje. Gebouwd met de nieuwste technieken voor maximale performance en uitstraling.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 border border-orange-500/20">HTML</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">Tailwind</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-500 border border-yellow-500/20">Javascript</span>
+              </div>
+            </div>
+          </article>
+
+
+          <article class="tilt-card group relative h-full rounded-3xl glass-card border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xl transition-all duration-300 reveal opacity-0 translate-y-8 delay-200">
+            <div class="aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800 relative">
+              <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
+              <img src="media/project4.png" alt="Project 3" class="w-full h-full object-cover transform transition-transform duration-700" onclick="openLightbox(this.src)">
+            </div>
+            <div class="p-8">
+              <div class="flex justify-between items-start mb-4">
+                <h3 class="text-2xl font-bold group-hover:text-brand transition-colors">TJ klussenbedrijf</h3>
+                <a href="https://www.tjklussenbedrijf.nl/" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand hover:text-white transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+              </div>
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                  Deze website heb ik ontwikkeld voor een kennis die als zzp’er in de bouw werkzaam is en behoefte had aan een professionele online aanwezigheid.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 border border-orange-500/20">HTML</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-green-500/10 text-green-500 border border-green-500/20">CSS</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-500 border border-yellow-500/20">Javascript</span>
+              </div>
+            </div>
+          </article>
+
+
+          <article class="tilt-card group relative h-full rounded-3xl glass-card border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xl transition-all duration-300 reveal opacity-0 translate-y-8 delay-200">
+            <div class="aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800 relative">
+              <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
+              <img src="media/project5.png" alt="Project 3" class="w-full h-full object-cover transform transition-transform duration-700" onclick="openLightbox(this.src)">
+            </div>
+            <div class="p-8">
+              <div class="flex justify-between items-start mb-4">
+                <h3 class="text-2xl font-bold group-hover:text-brand transition-colors">Eerste Project</h3>
+                <a href="https://lars.baarlen.nl/" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand hover:text-white transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+              </div>
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                Dit was mijn allereerste project, dat ik moest realiseren om toegelaten te worden tot de opleiding.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 border border-orange-500/20">HTML</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-green-500/10 text-green-500 border border-green-500/20">CSS</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-500 border border-yellow-500/20">Javascript</span>
+              </div>
+            </div>
+          </article>
+
+
+          <article class="tilt-card group relative h-full rounded-3xl glass-card border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xl transition-all duration-300 reveal opacity-0 translate-y-8 delay-200">
+            <div class="aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800 relative">
+              <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
+              <img src="media/project6.png" alt="Project 3" class="w-full h-full object-cover transform transition-transform duration-700" onclick="openLightbox(this.src)">
+            </div>
+            <div class="p-8">
+              <div class="flex justify-between items-start mb-4">
+                <h3 class="text-2xl font-bold group-hover:text-brand transition-colors">Mediawijsheid & RDA</h3>
+                <a href="https://tess.baarlen.nl/" target="_blank" rel="noopener noreferrer" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-brand hover:text-white transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+              </div>
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+                Deze website heb ik ontwikkeld voor mijn stiefzus in het kader van een schoolopdracht die zij moest presenteren.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-orange-500/10 text-orange-500 border border-orange-500/20">HTML</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-green-500/10 text-green-500 border border-green-500/20">CSS</span>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-500 border border-yellow-500/20">Javascript</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-10 border-t border-slate-200 dark:border-slate-800 relative z-10 bg-slate-50 dark:bg-slate-950">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-sm text-slate-500">
+        &copy; <span id="year"></span> Lars van Baarlen. All rights reserved.
+      </div>
+      <div class="flex gap-6">
+        <a href="https://www.linkedin.com/in/lars-van-baarlen-aa0a8228b/" class="text-slate-400 hover:text-brand transition-colors"><span class="sr-only">LinkedIn</span>
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        </a>
+        <a href="https://github.com/Zenticxy" class="text-slate-400 hover:text-brand transition-colors"><span class="sr-only">GitHub</span>
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-brand text-white shadow-lg shadow-brand/20 hover:bg-brand/80 transition-all opacity-0 translate-y-20 transform" aria-label="Ga naar boven">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+  </button>
+
+  <div id="lightbox" class="fixed inset-0 z-[100] hidden bg-black/90 flex items-center justify-center p-4 backdrop-blur-md transition-opacity duration-300 opacity-0" onclick="closeLightbox()">
+    <button class="absolute top-4 right-4 text-white hover:text-brand focus:outline-none p-2 rounded-full bg-white/10" aria-label="Sluiten">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    </button>
+    <img id="lightbox-img" src="" alt="Full size" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
